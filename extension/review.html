@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课页 · 历史课件</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="library">
+  <header class="top">
+    <div class="brand"><img src="icons/mark.svg" alt="" width="32" height="32">课页</div>
+    <span class="section-name">历史课件</span>
+    <span id="local"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 20h20m-9-7h4"/></svg>课件历史保存在本机</span>
+  </header>
+  <div class="layout">
+    <aside id="sidebar">
+      <div class="side-head"><h2>我的课程</h2><span id="session-count"></span></div>
+      <nav id="sessions" aria-label="本地课次"></nav>
+    </aside>
+    <main>
+      <p class="note" id="organize" role="status" hidden></p>
+      <div id="intro" class="intro" hidden>
+        <img src="icons/mark.svg" alt="" width="60" height="60">
+        <h1>开始第一节课</h1>
+        <p>在 B 站网页播放网课，轻点视频边缘的小书本，选择「开始记录」。<br>听完点「结束导出」，课页会自动整理成 PDF。</p>
+      </div>
+      <section id="lesson" hidden>
+        <div class="lesson-title">
+          <div class="course">
+            <h1 id="name"></h1>
+            <p id="section"></p>
+          </div>
+          <div class="paper-actions">
+            <button class="soft" id="share" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg><span>分享 PDF</span></button>
+            <button class="primary" id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出 PDF</span></button>
+          </div>
+        </div>
+        <div id="banner" role="status" hidden>
+          <span id="notice"></span>
+          <a class="link" id="download-link" hidden>保存到本机</a>
+        </div>
+        <div id="meta"></div>
+        <details id="gaps" hidden>
+          <summary id="gap-count"></summary>
+          <p id="gap-times"></p>
+        </details>
+        <div class="filter">
+          <div class="tabs" role="group" aria-label="显示页面">
+            <button id="retained" aria-pressed="true">将导出 <span></span></button>
+            <button id="omitted" aria-pressed="false">已移出 <span></span></button>
+          </div>
+          <button id="restore-all" class="link" hidden>全部恢复</button>
+          <button id="remove" class="link danger"><svg viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 14h10l1-14m-9 0V3h6v4m-5 4v6m4-6v6"/></svg>删除此记录</button>
+        </div>
+        <div id="grid" aria-label="课件缩略图"></div>
+        <div id="empty-grid" class="intro small" hidden></div>
+        <p class="note" id="note">按分集和原片时间排列。每页一张完整画面，时间只在这里显示。</p>
+      </section>
+      <p id="error" role="alert" hidden></p>
+    </main>
+  </div>
+  <dialog id="viewer" aria-label="放大查看">
+    <div class="viewer-bar">
+      <span id="position"></span>
+      <button class="link" id="change">移出本页</button>
+      <button id="close" class="icon" aria-label="关闭预览"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="full"><img alt="当前课件原图" id="original"></div>
+    <div class="viewer-buttons"><button class="link" id="back">← 上一页</button><span id="view-time"></span><button class="link" id="next">下一页 →</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">删除这条本地记录？</h2>
+    <p id="impact"></p>
+    <div class="confirm-row"><button id="cancel" class="soft" autofocus>取消</button><button id="accept" class="delete">确认删除</button></div>
+  </dialog>
+  <script src="src/common.js"></script>
+  <script src="src/page-store.js"></script>
+  <script src="src/store.js"></script>
+  <script src="src/selection.js"></script>
+  <script src="src/pdf.js"></script>
+  <script src="src/export.js"></script>
+  <script src="src/organize.js"></script>
+  <script src="src/files.js"></script>
+  <script src="src/review.js"></script>
+</body>
+</html>

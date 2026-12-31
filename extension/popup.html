@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>课页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <header class="bar">
+    <div class="brand"><img src="icons/mark.svg" width="29" height="29" alt="">课页</div>
+    <button id="history" class="link"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.6L3 8m0-5v5h5m4-1v5l3 2"/></svg>历史课件</button>
+  </header>
+  <main>
+    <h1 id="title">正在读取课程…</h1>
+    <p class="subtitle" id="subtitle">请在 B 站视频页打开课页</p>
+    <div class="screen" id="screen">
+      <img id="live" draggable="false" alt="当前视频画面" hidden>
+      <div class="empty" id="empty"><img src="icons/mark.svg" width="46" height="46" alt=""><b>等你打开课程</b><span>在 B 站播放视频后回到这里</span></div>
+      <div id="mask" hidden><span>忽略动态区</span></div>
+    </div>
+    <div class="readout">
+      <span id="signal"><i></i><span id="state">准备中</span></span>
+      <span class="numbers" id="info"></span>
+    </div>
+    <p class="hint" role="status" id="hint"></p>
+    <div class="controls" id="config" hidden>
+      <div class="settings-row">
+        <span>自动多拍，导出时去重</span>
+        <button id="ignore" class="link" title="框选摄像头等动态区域，仅影响检测，PDF 保持完整">忽略动态区</button>
+      </div>
+    </div>
+    <div class="controls live-actions" id="actions" hidden>
+      <button id="pause" class="soft">暂停记录</button>
+    </div>
+    <label class="pad-option" id="pad-option">
+      <input type="checkbox" id="dock-enabled" checked><span>显示悬浮条</span>
+      <small>拖动图标可换边</small>
+    </label>
+    <button id="main" class="primary" disabled>开始记录</button>
+    <button id="again" class="link" hidden>开始新记录</button>
+    <div class="foot" id="foot">原图一页一张 · 仅保存在本机</div>
+  </main>
+  <script src="src/common.js"></script>
+  <script src="src/popup.js"></script>
+</body>
+</html>

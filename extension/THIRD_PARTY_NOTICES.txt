@@ -1,0 +1,20 @@
+课页 KeYe · B 站课件随记
+
+课页独立发布，以下项目的 MIT 许可证随源码及安装包提供。
+
+MeowSaint/XJTU-PPT-Capture-Extension v3.2.4
+https://github.com/MeowSaint/XJTU-PPT-Capture-Extension/tree/5d9e29623b0ddb9453e75c2dc0d9b41415eb880e
+Copyright (c) 2026 MeowSaint and contributors
+MIT，原文见 licenses/MeowSaint-MIT.txt
+复用源文件 src/media.js、src/page-store.js、src/pdf.js 的相关部分。
+保留图片比较、局部忽略、IndexedDB 事务和 PDF 写入，单页宽度调整为 960 点。
+移除平台抓取、网络请求与视频缓存功能。使用本地课程管理和实时抓帧界面。
+
+xzynet/xzynotes
+https://github.com/xzynet/xzynotes/tree/f19931eda81f1f11a8df3f69c60bd320770b3a78
+Copyright (c) 2026 criusxu
+MIT，原文见 licenses/xzynet-MIT.txt
+src/bili.js 根据 adapters/platforms/bilibili.ts 与 adapters/platforms/capture.ts 改编。
+保留 B 站视频定位、分 P、标题提取和画布取帧。全尺寸输出，未接入音频、账号、字幕或下载代码。
+
+版权声明只适用于代码。仅整理有权用于学习记录的内容，勿公开传播课程截图和讲义。

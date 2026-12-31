@@ -1,0 +1,19 @@
+dialog.library{
+  position:fixed;box-sizing:border-box;inset:0;max-width:none;max-height:none;
+  margin:0;padding:0;width:100vw;height:100dvh;min-height:0;
+  overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;
+  color:var(--ink);background:var(--base);font-size:14px;line-height:1.5;
+  font-family:system-ui,"Microsoft YaHei UI",sans-serif;letter-spacing:normal;text-align:left;
+  direction:ltr;word-break:normal;-webkit-text-size-adjust:100%;font-weight:400;
+}
+.library:not([open]){display:none!important}
+.library .top{height:auto;min-height:65px;position:sticky;top:0;z-index:3}
+.library .brand,.library .section-name{font-size:16px}
+.library .brand img{border-radius:9px}
+.library #local{margin-left:auto}
+#exit-book{min-height:44px;flex-shrink:0}
+#download-link{color:var(--teal);background:var(--paper);white-space:nowrap;cursor:pointer}
+.top svg,.shot img,.brand img{pointer-events:none}
+@media(max-width:850px){.library .top{gap:14px}.top #local{display:none}#exit-book{margin-left:auto}}
+@media(max-width:530px){.library .section-name{display:none}.library .top{min-height:56px}.library .top .brand{font-size:16px}.library .brand img{width:27px;height:27px}}
+@media(max-width:375px){.library .top{gap:5px}.library .top .brand{gap:5px}.library .top #exit-book{padding-inline:9px}}

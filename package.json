@@ -1,0 +1,12 @@
+{
+  "name": "keye",
+  "version": "3.7.0",
+  "description": "上网课时自动收集课件，按讲课顺序整理成 PDF",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build-userscript.cjs",
+    "test": "node tools/build-userscript.cjs --check && node --test"
+  }
+}
