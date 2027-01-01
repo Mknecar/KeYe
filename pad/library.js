@@ -27,7 +27,7 @@ class PadDownloads {
 }
 const Local=PadShelf;
 const PadLibrary=(()=>{
-  let book,root,init,closeBook;
+  let book,root,init,closeBook,checkRelease;
   function create(){
     const host=document.createElement('div');
     host.style.cssText='display:block!important;height:0!important;width:0!important;margin:0!important;padding:0!important;position:fixed!important;inset:0 auto auto 0!important;';
@@ -48,6 +48,7 @@ const PadLibrary=(()=>{
     }
     for(const node of tags)book.append(createElement(node));
     init=__BOOK_CONTROLLER__;
+    checkRelease=mountUpdates(root,tabletUpdates,__KEYE_VERSION__,true);
     const exit=root.getElementById('exit-book');
     exit.onclick=()=>book.close();
     book.addEventListener('close',()=>closeBook?.());
@@ -59,12 +60,14 @@ const PadLibrary=(()=>{
     if(!book)create();
     if(!book.isConnected)document.documentElement.append(root.host);
     if(!book.open)book.showModal();
+    checkRelease();
     book.scrollTop=0;
     await init(id,!!auto);
   }
   return {open,byId:id=>root.getElementById(id)};
 })();
 async function padAction(cmd,fields={}){
+  if(cmd==='dailyUpdate')return tabletUpdates('daily');
   if(cmd==='begin')return Local.begin(fields.course);
   if(cmd==='keep')return Local.keep(fields);
   if(cmd==='finish')return Local.end(fields);

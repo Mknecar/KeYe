@@ -649,5 +649,5 @@ const SheetChoice=(()=>{
       return picker.finish();
     }finally{canvas.width=canvas.height=probe.width=probe.height=0;}
   }
-  return {measure,Select,choose,continuous,distance,sameHeading,W,H,changes,revised,checkStroke,underlined,cursorCheck,onWire,dot,inline,localDetail};
+  return {measure,Select,choose,continuous,distance,sameHeading,W,H,changes,revised,checkStroke,underlined,cursorCheck,arrow,onWire,dot,inline,localDetail};
 })();

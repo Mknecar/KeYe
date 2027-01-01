@@ -12,13 +12,7 @@ const PadShelf=(()=>{
        ['课程已切换，上一节课已保留。','已切换到其他视频，记录已停止。'].includes(d.error)){
       d.stats.closedBy='switched';d.error='';
     }
-    // 仅为首轮自动建议重算一次。已手动调整过的原图保持原有状态，不影响已导出的文件。
-    if(d?.selectionDone&&(d.selectionRevision||0)<6&&!d.adjusted&&!d.active&&!d.error&&
-       d.rows.filter(r=>r.learningExcluded).length===d.initialFolded&&
-       d.rows.every(r=>!!r.learningExcluded===!!r.selectionReason)){
-      d.selectionDone=false;
-      for(const row of d.rows){row.learningExcluded=false;delete row.selectionReason;}
-    }
+    // 已选页面属于原课次。升级后查看历史也不重排或重置用户以前的取舍。
     return d;
   };
   const publicDoc=d=>{

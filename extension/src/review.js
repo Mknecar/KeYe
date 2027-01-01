@@ -94,7 +94,8 @@
       gaps.map(r=>'P'+r.part+' '+time(r.from)+(r.ms?'（'+(r.ms/1000).toFixed(2)+' 秒）':'–'+time(Math.ceil(r.to)))).join('　');
     document.title=UI.title(current)+' · 课页';
     const p=pages[0],res=p?(pages.every(x=>x.w===p.w&&x.h===p.h)?p.w+' × '+p.h:'多种原始尺寸'):'';
-    $('meta').replaceChildren(...[date(current.created),res,(current.bytes?size(current.bytes)+' 本地占用':''),folded?'精简 '+folded+' 张 · 可恢复':'原比例单页'].filter(Boolean).map(t=>element('span','',t)));
+    const mode=current.stats?.curated===1;
+    $('meta').replaceChildren(...[date(current.created),res,(current.bytes?size(current.bytes)+' 本地占用':''),folded?(mode?'手图精选 · 收起 ':'精简 ')+folded+' 张 · 可恢复':mode?'手图精选':'原比例单页'].filter(Boolean).map(t=>element('span','',t)));
     $('export').disabled=!kept.length||busy||current.active;
     $('export').querySelector('span').textContent=busy?'处理中…':'导出 PDF'+(kept.length?'（'+kept.length+' 页）':'');
     show('share',files.shareable);
@@ -126,7 +127,7 @@
       if(!s.active&&!s.error&&!s.selectionDone&&s.stats?.pageChoice===1&&loaded.length>1&&!loaded.some(p=>p.learningExcluded)){
         show('lesson',false);show('intro',false);show('organize',true);
         try{
-          const choices=await PadOrganize.choose(loaded,id=>Local.image(id),s.stats.ignore,(n,total)=>{
+          const choices=await PadOrganize.chooseFor(s.stats,loaded,id=>Local.image(id),s.stats.ignore,(n,total)=>{
             $('organize').textContent='正在核对文字和图形　'+Math.round(100*n/total)+'%';
           });
           await Local.markSelection(s.id,choices);

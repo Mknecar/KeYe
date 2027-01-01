@@ -1,13 +1,17 @@
 {
   "manifest_version": 3,
   "name": "课页 · B 站课件随记",
-  "version": "3.7.0",
-  "version_name": "3.7.0",
+  "version": "3.10.0",
+  "version_name": "3.10.0",
   "minimum_chrome_version": "116",
   "description": "在 B 站网页看课时自动保留画面，结束后合并重复步骤，导出原图 PDF。可从历史课件恢复候选图。",
   "permissions": [
     "storage",
     "downloads"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://release-assets.githubusercontent.com/*"
   ],
   "icons": {
     "16": "icons/16.png",
@@ -51,6 +55,6 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; img-src 'self' blob: data:"
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://api.github.com https://release-assets.githubusercontent.com; base-uri 'none'; img-src 'self' blob: data:"
   }
 }

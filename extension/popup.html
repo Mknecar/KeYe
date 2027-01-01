@@ -9,6 +9,7 @@
 <body class="popup">
   <header class="bar">
     <div class="brand"><img src="icons/mark.svg" width="29" height="29" alt="">课页</div>
+    <button id="check-update" class="link" type="button">检查更新</button>
     <button id="history" class="link"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.6L3 8m0-5v5h5m4-1v5l3 2"/></svg>历史课件</button>
   </header>
   <main>
@@ -25,6 +26,10 @@
     </div>
     <p class="hint" role="status" id="hint"></p>
     <div class="controls" id="config" hidden>
+      <div class="settings-row">
+        <label for="density">课件保留</label>
+        <select id="density"><option value="curated">手图精选</option><option value="normal">自动精简动画</option></select>
+      </div>
       <div class="settings-row">
         <span>自动多拍，导出时去重</span>
         <button id="ignore" class="link" title="框选摄像头等动态区域，仅影响检测，PDF 保持完整">忽略动态区</button>
@@ -43,5 +48,8 @@
   </main>
   <script src="src/common.js"></script>
   <script src="src/popup.js"></script>
+  <script src="src/updates.js"></script>
+  <script src="src/update-ui.js"></script>
+  <script src="src/update-page.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 'use strict';
-importScripts('src/page-store.js','src/store.js');
+importScripts('src/page-store.js','src/store.js','src/updates.js','src/update-worker.js');
 
 async function badge(tabId,text,color='#006F69',title='课页 · 记录与导出'){
   try{
@@ -13,6 +13,7 @@ function ownTab(sender){
 }
 async function dispatch(q,sender){
   if(!ownTab(sender))throw Error('只能记录当前 B 站视频。');
+  if(q.cmd==='dailyUpdate')return desktopUpdates('daily');
   const tab=sender.tab.id,doc=sender.documentId;
   if(q.cmd==='openReview'){
     const url=new URL(chrome.runtime.getURL('review.html'));

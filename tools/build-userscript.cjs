@@ -1,9 +1,10 @@
 'use strict';
-// 复用 Pad 发行代码生成单文件脚本。脚本无远程代码和 @connect，所有图标、样式与许可证随包内置。
+// 所有可执行代码、图标、样式与许可证随包内置。更新件只保存到下载目录。
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const sources={get:n=>fs.readFileSync(path.join(root,'extension',n))};
 const file=n=>String(sources.get(n)).replaceAll('\r\n','\n');
+const version=JSON.parse(file('manifest.json')).version;
 const read=n=>fs.readFileSync(path.join(root,'pad',n),'utf8').replaceAll('\r\n','\n');
 function replace(source,from,to){
   if(source.split(from).length!==2)throw Error('接口有变化 '+from);
@@ -59,6 +60,7 @@ function review(){
 function sourcesForScript(){
   const css=file('style.css').replaceAll(':root',':host')+'\n'+read('book.css');
   let lib=replace(read('library.js'),'__BOOK_STYLE__',JSON.stringify(css));
+  lib=replace(lib,'__KEYE_VERSION__',JSON.stringify(version));
   lib=replace(lib,'__BOOK_DOM__',JSON.stringify(template()));
   lib=replace(lib,'__BOOK_CONTROLLER__',review());
   let live=between(file('src/record.js'),'  const msg=','  const jpeg=','  const msg=padAction;\n');
@@ -75,6 +77,7 @@ function sourcesForScript(){
   out=replace(out,'本机暂存空间不可用，请释放磁盘空间后重试。','选中课件超过 96 MB，请按章节分批导出。原图仍保留在历史课件里。');
   out=replace(out,'优先流式写入浏览器临时区。','仅在内存中组装用户要导出的文件。');
   return [file('src/bili.js'),file('src/media.js'),file('src/picker.js'),file('src/candidates.js'),
+    file('src/updates.js'),file('src/update-ui.js'),replace(read('updates.js'),'__KEYE_VERSION__',JSON.stringify(version)),
     file('src/selection.js'),file('src/organize.js'),file('src/pdf.js'),read('vault.js'),read('storage.js'),common,out,lib,dock,live];
 }
 function generate(){
@@ -84,7 +87,8 @@ function generate(){
     '// @description  在 B 站看课时多留候选图，课后自动去重并导出原图 PDF。',
     ...JSON.parse(file('manifest.json')).content_scripts[0].matches.map(x=>'// @match        '+x),
     '// @noframes','// @run-at       document-idle','// @sandbox      DOM','// @downloadURL  none','// @updateURL    none',
-    ...['GM.getValue','GM.setValue','GM.deleteValue','GM.listValues'].map(x=>'// @grant        '+x),
+    ...['GM.getValue','GM.setValue','GM.deleteValue','GM.listValues','GM.xmlHttpRequest'].map(x=>'// @grant        '+x),
+    '// @connect      api.github.com','// @connect      raw.githubusercontent.com',
     '// ==/UserScript==',''
   ].join('\n');
   const notices=['THIRD_PARTY_NOTICES.txt','licenses/MeowSaint-MIT.txt','licenses/xzynet-MIT.txt'].map(n=>file(n).replaceAll('*/','* /')).join('\n').replace(/\r\n?/g,'\n');

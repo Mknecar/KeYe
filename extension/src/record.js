@@ -32,6 +32,7 @@
       });
       Object.assign(this.picker.stats,{videoTicks:0,backupTicks:0,maxPlayingGapMs:0,slowGaps:0,reviewRanges:[]});
       Object.assign(this.picker.stats,{pageChoice:1,padCandidates:2,gapCount:0,rateAtStart:video.playbackRate});
+      if(config.density!=='normal')this.picker.stats.curated=1;
       if(config.ignore)this.picker.stats.ignore=config.ignore;
       this.onSeek=()=>{
         clearTimeout(this.seekTimer);

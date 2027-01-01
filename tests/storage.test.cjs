@@ -73,3 +73,18 @@ test('图片错位或丢失时给出提示，其他课程仍能读取',async()=>
   await s.remove(a);
   assert.equal(cache.size,6);
 });
+test('更新后打开旧课件，保留当时折叠的页面和手动调整',async()=>{
+  for(const adjusted of [false,true]){
+    const {load,records}=harness(),s=load(),id=await record(s);
+    const [first,second]=await s.pages(id);
+    await s.markSelection(id,new Map([[first.id,'animation']]));
+    if(adjusted)await s.exclude([{id:first.id,excluded:false},{id:second.id,excluded:true}]);
+    const old=records.get('ky1.s.'+id);
+    old.selectionRevision=5;
+    const before=structuredClone(records),current=load();
+    assert.equal((await current.get(id)).selectionDone,true);
+    assert.deepEqual(Array.from(await current.pages(id),p=>p.learningExcluded),[!adjusted,adjusted,false]);
+    assert.equal((await current.jpeg(first.id))[4],2);
+    assert.deepEqual(records,before);
+  }
+});

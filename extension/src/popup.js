@@ -67,7 +67,7 @@
    render(state||{});
    try{
      const previous=state;
-     const next=await call(tabId,cmd,{id:previous?.id,config:{ignore}});
+     const next=await call(tabId,cmd,{id:previous?.id,config:{density:$('density').value,ignore}});
      if(cmd==='stop'){
        if(next.count){await openHistory(next.id,!next.error);return;}
        throw Error(next.error||'这段还没有清晰的课件画面，请重新开始。');
